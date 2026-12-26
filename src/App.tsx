@@ -311,16 +311,25 @@ export default function App() {
     [kernel, provider, refreshPlatformData, showToast]
   );
 
-  // Check ?ipynb=<url> query param once ready
+  // Check ?project=<id> or ?ipynb=<url> query param once ready
   const handledUrlParamRef = useRef(false);
   useEffect(() => {
     if (handledUrlParamRef.current || !activeProfile || !catalog) return;
     const params = new URLSearchParams(window.location.search);
+    const projectId = params.get('project');
+    if (projectId) {
+      const target = catalog.projects.find((p) => p.id === projectId);
+      if (target) {
+        handledUrlParamRef.current = true;
+        void openProjectForStudent(target, activeProfile.id, null);
+        return;
+      }
+    }
     const ipynbUrl = params.get('ipynb');
     if (!ipynbUrl) return;
     handledUrlParamRef.current = true;
     void handleImportUrl(ipynbUrl);
-  }, [activeProfile, catalog]);
+  }, [activeProfile, catalog, openProjectForStudent]);
 
   const handleOpenProject = (project: ProjectManifest) => {
     if (!activeProfile) return;

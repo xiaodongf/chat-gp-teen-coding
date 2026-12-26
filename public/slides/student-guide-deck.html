@@ -924,6 +924,13 @@
 
     const hashNum = parseInt(window.location.hash.replace('#', ''), 10);
     showSlide(Number.isFinite(hashNum) && hashNum >= 1 ? hashNum - 1 : 0);
+
+    // Sync light/dark theme when embedded inside ai-class modal viewer
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'aiclass-theme') {
+        document.body.classList.toggle('light', event.data.theme === 'light');
+      }
+    });
   </script>
 </body>
 </html>
