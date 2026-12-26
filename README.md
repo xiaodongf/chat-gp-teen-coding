@@ -43,6 +43,18 @@ npm run preview
 
 A GitHub Actions workflow is included in [.github/workflows/deploy.yml](.github/workflows/deploy.yml) to build and deploy automatically to **GitHub Pages** on push to `main`.
 
+### Student Project Kickoff Deck
+
+An interactive 12-slide presentation covering how to start in **Antigravity** with this shared GitHub repo, build a Gomoku `BaseStrategy`, debug with the Score Heatmap, validate & push without merge conflicts, and compete in the Class Tournament is available at [public/slides/student-guide-deck.html](public/slides/student-guide-deck.html) (live at `./slides/student-guide-deck.html` when served, and print-ready to PDF via `Print / PDF`).
+
+### Submitting Student Code via Antigravity & GitHub (Zero Merge Conflicts)
+
+- **Gomoku Strategies**: Save your own uniquely named file under `submissions/gomoku/<your_name>_strategy.py` (inheriting from `BaseStrategy` with `get_student_name()` and `score_board(board, player)`).
+  - Validate before pushing: `python3 scripts/check_gomoku_submissions.py`
+  - Every `.py` file committed under `submissions/gomoku/` is **automatically discovered** by the Gomoku Arena (`Human vs. AI`, `Strategy vs. Strategy`, and `Class Tournament`)!
+- **Other Tasks (`01`–`11`)**: Save completed notebooks/files under `submissions/tasks/<your_name>/<project-id>/`.
+- **Golden Git rule**: Always `git pull --rebase` before pushing and only commit your own submission file(s).
+
 ---
 
 ## 📚 Built-In Curriculum

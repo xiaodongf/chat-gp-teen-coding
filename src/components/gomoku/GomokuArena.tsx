@@ -35,6 +35,7 @@ import {
   validateGomokuStrategy,
   type StrategySourceSpec,
 } from './gomokuBridge';
+import { REPO_STRATEGY_SPECS } from './repoStrategies';
 
 type ArenaMode = 'human' | 'watch' | 'tournament';
 
@@ -175,7 +176,12 @@ export const GomokuArena: React.FC<GomokuArenaProps> = ({
       sourceCode: u.sourceCode,
     }));
 
-    return [...draftSpecs, ...uploadedSpecs, ...BUILTIN_STRATEGY_SPECS];
+    return [
+      ...draftSpecs,
+      ...uploadedSpecs,
+      ...REPO_STRATEGY_SPECS,
+      ...BUILTIN_STRATEGY_SPECS,
+    ];
   }, [workspaceStrategyPaths, workspace.files, uploadedStrategies]);
 
   const findStrategy = useCallback(
@@ -468,7 +474,10 @@ export const GomokuArena: React.FC<GomokuArenaProps> = ({
 
   // ==================== MODE 3: CLASS TOURNAMENT STATE ====================
   const [selectedTourneyIds, setSelectedTourneyIds] = useState<Set<string>>(() => {
-    const defaults = new Set<string>(BUILTIN_STRATEGY_SPECS.map((b) => b.id));
+    const defaults = new Set<string>([
+      ...REPO_STRATEGY_SPECS.map((r) => r.id),
+      ...BUILTIN_STRATEGY_SPECS.map((b) => b.id),
+    ]);
     if (workspaceStrategyPaths[0]) defaults.add(`workspace:${workspaceStrategyPaths[0]}`);
     for (const u of uploadedStrategies) defaults.add(`uploaded:${u.studentKey}`);
     return defaults;
@@ -1276,7 +1285,7 @@ export const GomokuArena: React.FC<GomokuArenaProps> = ({
             <div className="flex items-center justify-between">
               <span className="font-bold text-sm">Arena Strategy Pool</span>
               <span className="text-slate-500">
-                {uploadedStrategies.length} uploaded
+                {REPO_STRATEGY_SPECS.length} repo · {uploadedStrategies.length} local
               </span>
             </div>
 

@@ -27,7 +27,7 @@ export interface StrategySourceSpec {
   label: string;
   studentName: string;
   strategyName: string;
-  kind: 'workspace' | 'uploaded' | 'builtin';
+  kind: 'workspace' | 'uploaded' | 'repo' | 'builtin';
   version?: number;
   builtinClassName?: string;
   sourceCode?: string;
