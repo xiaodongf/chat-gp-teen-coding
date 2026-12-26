@@ -1,106 +1,62 @@
-# Chat-GP-Teen Coding 🐍
+# Chat-GP-Teen Python Studio 🐍
 
-Welcome to **Chat-GP-Teen Coding**! This repository is a hands-on workspace for students to practice and grow their Python programming skills by building small, fun, and practical projects.
-
----
-
-## 🎯 Goals
-
-- Practice core Python concepts by writing real, runnable code
-- Build problem-solving and debugging confidence step by step
-- Learn good coding habits: readable code, clear comments, and organizing projects
-- Get comfortable using Git and GitHub to save and share work
+An extensible, **Google Colab-style in-browser Python notebook playground** built for students to practice Python coding skills—from small single-notebook exercises to medium multi-file apps and large modular capstones—with **multi-student workspaces, versioned submissions, post-submit editing, and instructor review**.
 
 ---
 
-## 🛠 Getting Started
+## ✨ Key Features
 
-### 1. Check Your Python Installation
-Make sure Python 3 is installed on your computer:
+- **Colab-Style In-Browser Python Runtime (Pyodide Web Worker)**
+  - Runs real Python 3.12 via WebAssembly directly in the browser (no installs, no backend required).
+  - Persistent session state across cells (`[1]`, `[2]`, …), `Shift + Enter` execution, AST last-expression rich display (`pandas` HTML tables, `matplotlib` inline PNG charts), and student-friendly error hints.
+  - **Inline `input()` & Non-Destructive `Stop` (`KeyboardInterrupt`)** powered by `SharedArrayBuffer` (enabled on static hosts via `public/coi-serviceworker.js` and Vite COOP/COEP headers).
+- **Scales Seamlessly: Small → Medium → Large Projects**
+  - **Track A (Small Tasks)**: Clean single-`.ipynb` Colab experience (File Explorer tucked away by default).
+  - **Track B (Medium Multi-File)**: Virtual filesystem (`/workspace`), collapsible File Explorer, tabbed `.py`/`.csv`/`.json` editing, automatic module reload on `.py` edits, and `pandas` + `matplotlib` support.
+  - **Track C (Large Capstones)**: Nested Python package trees (`engine/`, `data/`, `tests/`), built-in `tests/` runner, live **Variables** inspector, named **Snapshots**, and `.ipynb` / `.zip` import & export.
+- **Multi-Student Workspaces, Submit & Edit Anytime**
+  - Switch or create student & instructor profiles (with optional PIN).
+  - Every student gets isolated IndexedDB workspaces, immutable versioned submissions (`v1`, `v2`, …), post-submit edit tracking (`Edited after v1` → `Update Submission v2`), and one-click revision restore.
+  - **Instructor Review Dashboard**: Students × Projects matrix, live runnable copies of student work, written feedback shown directly in the student's workspace, and portable Class JSON backup export/import.
+- **Extensible Architecture**
+  - Pluggable `KernelAdapter` (`src/core/kernel/KernelAdapter.ts`) for adding remote Jupyter/Docker kernels later.
+  - Pluggable `PlatformDataProvider` (`src/core/storage/StorageProvider.ts`) for wiring in Firebase (Auth + Firestore) or FastAPI + SQLite cloud sync without changing UI code.
+  - Manifest-driven curriculum (`public/curriculum/catalog.json`) + load external `.ipynb` files via `?ipynb=<raw-url>`.
+
+---
+
+## 🚀 Running Locally
 
 ```bash
-python3 --version
+npm install
+npm run dev
 ```
 
-> If Python is not installed, download the latest Python 3 release from [python.org](https://www.python.org/downloads/).
+Open the local URL printed by Vite (typically `http://localhost:5173`).
 
-### 2. Clone the Repository
-```bash
-git clone https://github.com/xiaodongf/chat-gp-teen-coding.git
-cd chat-gp-teen-coding
-```
-
-### 3. Run a Python Script
-To run any project script:
+### Production Build & GitHub Pages Deploy
 
 ```bash
-python3 path/to/your_script.py
+npm run build
+npm run preview
 ```
 
-*(Optional)* If a project uses extra packages, create a virtual environment first:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate   # macOS / Linux
-# .venv\Scripts\activate    # Windows
-pip install -r requirements.txt
-```
+A GitHub Actions workflow is included in [.github/workflows/deploy.yml](.github/workflows/deploy.yml) to build and deploy automatically to **GitHub Pages** on push to `main`.
 
 ---
 
-## 📁 Suggested Project Structure
+## 📚 Built-In Curriculum
 
-Keep each small project in its own folder so things stay tidy and easy to find:
-
-```text
-chat-gp-teen-coding/
-├── README.md
-└── projects/
-    ├── 01-number-guessing-game/
-    │   ├── main.py
-    │   └── README.md
-    ├── 02-todo-cli/
-    │   ├── main.py
-    │   └── README.md
-    └── ...
-```
-
-*(If multiple students are sharing the repo, you can also organize by student name, e.g. `students/<your-name>/<project-name>/`.)*
+| Track | Projects |
+|---|---|
+| **Track A — Small Tasks** | `01` Story Generator, `02` Snack & Bill Splitter, `03` Number Guessing Game, `04` Rock Paper Scissors, `05` Password Toolkit, `06` Flashcard Quiz, `07` Caesar Cipher, `08` Word Frequency Analyzer |
+| **Track B — Medium Multi-File** | `09` Personal Expense Tracker (`tracker.py`, JSON, tests), `10` Sports Data Explorer (`analysis.py`, `data/stats.csv`, `pandas` + `matplotlib`, tests) |
+| **Track C — Large Capstone** | `11` Modular Text RPG Engine (`engine/`, `data/rooms.json`, `play.ipynb`, `tests/`), `12` Gomoku Strategy Arena (`BaseStrategy`, Human vs. AI + Score Heatmap, Strategy Upload & Round-Robin Class Tournament) + Blank Project Templates |
 
 ---
 
-## 💡 Small Project Ideas
+## 🛠 Authoring a New Project
 
-### Starter (Variables, Conditionals, Loops)
-- **Number Guessing Game** — Computer picks a random number; give hints (`too high` / `too low`) and track attempts.
-- **Rock, Paper, Scissors** — Play best-of-5 against the computer and keep score.
-- **Tip & Split Calculator** — Calculate tip percentages and split bills among friends.
-- **Mad Libs Generator** — Prompt the user for words and print a funny story.
-
-### Intermediate (Functions, Lists, Dictionaries, Files)
-- **Quiz App** — Store questions and answers in a dictionary or JSON file and calculate final scores.
-- **To-Do List Manager** — Add, complete, and remove tasks saved to a local `.txt` or `.json` file.
-- **Password Generator & Strength Checker** — Generate random passwords and check length/character variety.
-- **Word Counter / Text Analyzer** — Read a text file and count words, lines, and most common words.
-
-### Challenge (APIs, Games, Automation)
-- **Hangman / Wordle Clone** — Terminal word game with ASCII art and letter tracking.
-- **Weather or Trivia CLI** — Fetch live data from a public API using `requests` or `urllib`.
-- **Simple Expense Tracker** — Log daily spending by category and summarize totals.
-- **Mini Text Adventure** — Interactive story with rooms, inventory, and choices.
-
----
-
-## 📝 Student Coding & Git Notes
-
-- **Start small:** Get a basic version working first, then add features one at a time.
-- **Test often:** Run your program after every small change so bugs are easy to spot.
-- **Write clear code:** Use descriptive variable names (like `player_score` instead of `x`) and short comments explaining *why* something is done.
-- **Save your progress with Git:**
-  ```bash
-  git status
-  git add .
-  git commit -m "Add number guessing game"
-  git push
-  ```
-- **Avoid committing temporary files:** Don't commit `__pycache__/`, `.venv/`, or API keys/passwords.
+1. Create a folder under `public/curriculum/projects/<project-id>/` with your `.ipynb` notebook and any `.py`, `.csv`, `.json`, or `tests/test_*.py` files.
+2. Add an entry to `public/curriculum/catalog.json` specifying `id`, `title`, `trackId`, `tier`, `packages`, `entryNotebook`, `files`, and `basePath`.
+3. Refresh the app — the new project appears automatically in the catalog and Instructor Dashboard.

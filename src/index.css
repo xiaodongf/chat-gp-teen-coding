@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+}
+
+/* Clean prose styling for rendered Markdown cells & pandas DataFrame tables */
+.md-prose h1 { font-size: 1.5rem; font-weight: 700; margin: 0.25rem 0 0.75rem; }
+.md-prose h2 { font-size: 1.2rem; font-weight: 650; margin: 0.75rem 0 0.5rem; }
+.md-prose h3 { font-size: 1.05rem; font-weight: 600; margin: 0.6rem 0 0.35rem; }
+.md-prose p { margin: 0.45rem 0; line-height: 1.6; }
+.md-prose ul { list-style: disc; padding-left: 1.35rem; margin: 0.45rem 0; }
+.md-prose ol { list-style: decimal; padding-left: 1.35rem; margin: 0.45rem 0; }
+.md-prose li { margin: 0.2rem 0; }
+.md-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  background: rgb(226 232 240 / 0.7);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+}
+.dark .md-prose code {
+  background: rgb(51 65 85 / 0.8);
+}
+.md-prose pre {
+  background: rgb(15 23 42);
+  color: rgb(226 232 240);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+.md-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+.md-prose blockquote {
+  border-left: 3px solid rgb(99 102 241);
+  padding-left: 0.75rem;
+  color: rgb(100 116 139);
+  margin: 0.5rem 0;
+}
+
+.html-output table {
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  width: auto;
+  min-width: 50%;
+}
+.html-output th,
+.html-output td {
+  border: 1px solid rgb(203 213 225);
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+}
+.dark .html-output th,
+.dark .html-output td {
+  border-color: rgb(51 65 85);
+}
+.html-output thead th {
+  background: rgb(241 245 249);
+  font-weight: 600;
+}
+.dark .html-output thead th {
+  background: rgb(30 41 59);
+}
+
+/* CodeMirror sizing */
+.cm-editor {
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  outline: none !important;
+}
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+.cm-scroller {
+  overflow: auto;
+}

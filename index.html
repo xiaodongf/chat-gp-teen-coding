@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat-GP-Teen Python Studio</title>
+    <script>
+      // Register COOP/COEP service worker on static hosts (e.g., GitHub Pages)
+      // so SharedArrayBuffer is available for Colab-style inline input() and KeyboardInterrupt.
+      if (
+        !window.crossOriginIsolated &&
+        'serviceWorker' in navigator &&
+        window.location.protocol === 'https:'
+      ) {
+        navigator.serviceWorker.register('./coi-serviceworker.js').then((reg) => {
+          reg.addEventListener('updatefound', () => {
+            const installing = reg.installing;
+            if (!installing) return;
+            installing.addEventListener('statechange', () => {
+              if (installing.state === 'activated' && !window.crossOriginIsolated) {
+                if (!sessionStorage.getItem('coiReloaded')) {
+                  sessionStorage.setItem('coiReloaded', '1');
+                  window.location.reload();
+                }
+              }
+            });
+          });
+        }).catch(() => {});
+      }
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
